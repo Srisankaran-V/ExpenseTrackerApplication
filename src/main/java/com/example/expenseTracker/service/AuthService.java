@@ -29,8 +29,8 @@ public class AuthService {
     public User login(LoginRequest request) throws Exception{
         User user = usersRepository.findUserByEmail(request.getEmail())
                 .orElseThrow(()-> new Exception("User not found"));
-        System.out.println(user.getEmail());
-        System.out.println(user.getPassword());
+//        System.out.println(user.getEmail());
+//        System.out.println(user.getPassword());
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())){
             throw new Exception("Invalid Password");
