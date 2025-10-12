@@ -4,8 +4,6 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.time.LocalDateTime;
 
@@ -16,10 +14,11 @@ import java.time.LocalDateTime;
             @UniqueConstraint(columnNames = {"email", "role"}) //composite key unique 1 user with 2 role can exist
     }
 )
-public class User {
+@Data
+public class Users {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long userId;
 
     @Email(message = "Enter valid email address")
     @NotBlank(message = "Email can't be blank")
@@ -34,15 +33,16 @@ public class User {
     private Role role = Role.USER;
 
     private LocalDateTime createdAt = LocalDateTime.now();
-    //Setter methods :because Lombok not working
-    public void setEmail(String email) { this.email = email; }
-    public void setPassword(String password) { this.password = password; }
-    public void setRole(Role role) { this.role = role; }
-    //Getter methods
-    public long getId(){ return id;}
-    public String getEmail(){ return email;}
-    public String getPassword(){ return password;}
-    public Role getRole(){ return role;}
 
+    //Setter methods :because Lombok not working
+//    public void setEmail(String email) { this.email = email; }
+//    public void setPassword(String password) { this.password = password; }
+//    public void setRole(Role role) { this.role = role; }
+//    //Getter methods
+//    public long getId(){ return userId;}
+//    public String getEmail(){ return email;}
+//    public String getPassword(){ return password;}
+//    public Role getRole(){ return role;}
+//
 
 }

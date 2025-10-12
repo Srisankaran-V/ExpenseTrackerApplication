@@ -24,7 +24,7 @@ public class JwtUtil {
 
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.expirationMilis = expirationMilis;
-        System.out.println(key.getClass().getName());
+//        System.out.println(key.getClass().getName());
 
 
     }
@@ -46,7 +46,7 @@ public class JwtUtil {
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-        System.out.println(claims);
+//        System.out.println(claims);
         return claims;
     }
 

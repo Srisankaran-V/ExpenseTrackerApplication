@@ -2,9 +2,9 @@ package com.example.expenseTracker.service;
 
 import com.example.expenseTracker.dto.LoginRequest;
 import com.example.expenseTracker.dto.RegisterRequest;
-import com.example.expenseTracker.model.User;
+import com.example.expenseTracker.model.Users;
 import com.example.expenseTracker.repository.UsersRepository;
-import org.springframework.http.ResponseEntity;
+import com.example.expenseTracker.security.JwtUtil;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -12,30 +12,37 @@ import org.springframework.stereotype.Service;
 public class AuthService {
     private final UsersRepository usersRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
 
-    public AuthService(UsersRepository usersRepository, PasswordEncoder passwordEncoder){
+    public AuthService(UsersRepository usersRepository, PasswordEncoder passwordEncoder, JwtUtil jwtUtil){
         this.usersRepository = usersRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtUtil = jwtUtil;
     }
 
-    public User register(RegisterRequest request){
-        User user = new User();
-        user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+    public Users register(RegisterRequest request){
+        Users users = new Users();
+        users.setEmail(request.getEmail());
+        users.setPassword(passwordEncoder.encode(request.getPassword()));
 
-        return usersRepository.save(user);
+        return usersRepository.save(users);
     }
 
-    public User login(LoginRequest request) throws Exception{
-        User user = usersRepository.findUserByEmail(request.getEmail())
+    public Users login(LoginRequest request) throws Exception{
+        Users users = usersRepository.findUsersByEmail(request.getEmail())
                 .orElseThrow(()-> new Exception("User not found"));
 //        System.out.println(user.getEmail());
 //        System.out.println(user.getPassword());
 
-        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())){
+        if (!passwordEncoder.matches(request.getPassword(), users.getPassword())){
             throw new Exception("Invalid Password");
         }
-        return user;
+        return users;
+    }
+
+    public String getTokenByEmail(String email){
+
+        return jwtUtil.generateToken(email);
     }
 
 }

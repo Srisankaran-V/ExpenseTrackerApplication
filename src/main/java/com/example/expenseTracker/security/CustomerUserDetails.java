@@ -1,7 +1,7 @@
 package com.example.expenseTracker.security;
 
 import com.example.expenseTracker.model.Role;
-import com.example.expenseTracker.model.User;
+import com.example.expenseTracker.model.Users;
 import lombok.Data;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -18,11 +18,11 @@ public class CustomerUserDetails implements UserDetails {
     private final String password;
     private final Role role;
 
-    public CustomerUserDetails(User user){
-        this.id = user.getId();
-        this.email = user.getEmail();
-        this.password = user.getPassword();
-        this.role = user.getRole();
+    public CustomerUserDetails(Users users){
+        this.id = users.getUserId();
+        this.email = users.getEmail();
+        this.password = users.getPassword();
+        this.role = users.getRole();
     }
 
     @Override

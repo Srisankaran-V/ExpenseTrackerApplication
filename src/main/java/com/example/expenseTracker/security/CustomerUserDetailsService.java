@@ -1,6 +1,6 @@
 package com.example.expenseTracker.security;
 
-import com.example.expenseTracker.model.User;
+import com.example.expenseTracker.model.Users;
 import com.example.expenseTracker.repository.UsersRepository;
 //import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -18,9 +18,9 @@ public class CustomerUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException{
-        User user = usersRepository.findUserByEmail(email)
+        Users users = usersRepository.findUsersByEmail(email)
                 .orElseThrow(()->new UsernameNotFoundException("User not found with email :"+email));
 
-        return new CustomerUserDetails(user);
+        return new CustomerUserDetails(users);
     }
 }

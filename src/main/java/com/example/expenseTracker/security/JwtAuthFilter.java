@@ -30,6 +30,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
         if(StringUtils.hasText(header) && header.startsWith("Bearer ")){
             String token = header.substring(7);
+            System.out.println(token);
             if(jwtUtil.validToken(token)){
                 String email = jwtUtil.extractUserEmail(token);
                 UserDetails userDetails = customerUserDetailsService.loadUserByUsername(email);
@@ -41,6 +42,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
                 SecurityContextHolder.getContext().setAuthentication(auth);
+
             }
         }
         filterChain.doFilter(request, response);

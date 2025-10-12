@@ -2,7 +2,7 @@ package com.example.expenseTracker.controller;
 
 import com.example.expenseTracker.dto.LoginRequest;
 import com.example.expenseTracker.dto.RegisterRequest;
-import com.example.expenseTracker.model.User;
+import com.example.expenseTracker.model.Users;
 import com.example.expenseTracker.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -24,15 +24,18 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody @Valid RegisterRequest request){
         System.out.println("registering started");
-        User user = authService.register(request);
-        System.out.println(user);
+        Users users = authService.register(request);
+        System.out.println(users);
         return ResponseEntity.ok("User Registered Successfully");
     }
 
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody @Valid LoginRequest request) throws Exception{
         authService.login(request);
-        return ResponseEntity.ok("Login Successful :" + request.getEmail());
+        String token = authService.getTokenByEmail(request.getEmail());
+
+
+        return ResponseEntity.ok(token);
 
     }
 
